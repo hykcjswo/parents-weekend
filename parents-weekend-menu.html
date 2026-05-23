@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Parents Weekend · Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory:      #F4EFE4;
+      --rose:       #AD6358;
+      --rose-mid:   #CA9288;
+      --rose-light: #E8CEC9;
+      --sage:       #6E8A5C;
+      --charcoal:   #2A1E14;
+      --warm:       #8A7A6A;
+      --warm-light: #BCA898;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 390px;
+      background: var(--ivory);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--charcoal);
+    }
+
+    .card {
+      width: 390px;
+      position: relative;
+      padding: 56px 44px 52px;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    /* Watercolor washes */
+    .wash {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .wash-tr {
+      top: -80px; right: -60px;
+      width: 280px; height: 280px;
+      background: radial-gradient(ellipse, rgba(173,99,88,0.08) 0%, transparent 70%);
+    }
+    .wash-bl {
+      bottom: -60px; left: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(ellipse, rgba(110,138,92,0.08) 0%, transparent 70%);
+    }
+    .wash-mid-l {
+      top: 38%; left: -30px;
+      width: 160px; height: 160px;
+      background: radial-gradient(ellipse, rgba(200,150,144,0.04) 0%, transparent 70%);
+    }
+    .wash-mid-r {
+      top: 62%; right: -30px;
+      width: 140px; height: 140px;
+      background: radial-gradient(ellipse, rgba(110,138,92,0.04) 0%, transparent 70%);
+    }
+
+    /* 창살 corners */
+    .corner { position: absolute; }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .carnation-single {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.30em;
+      color: var(--rose);
+      margin-bottom: 5px;
+    }
+
+    .main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+
+    .date-line {
+      font-family: 'Cormorant SC', serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--warm);
+    }
+
+    /* Dividers */
+    .div-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0;
+    }
+    .div-main::before,
+    .div-main::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: linear-gradient(90deg, transparent, var(--rose-mid) 50%, transparent);
+    }
+    .div-main span {
+      color: var(--rose-mid);
+      font-size: 9px;
+    }
+
+    .div-dish {
+      height: 0.5px;
+      background: linear-gradient(90deg, transparent, rgba(173,99,88,0.20) 50%, transparent);
+      margin: 18px 0;
+    }
+
+    /* Section header */
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-label {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-date {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--warm-light);
+    }
+
+    /* Dish block */
+    .dish {
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .dish-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .dish-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--warm);
+      letter-spacing: 0.06em;
+      line-height: 1.55;
+      margin-bottom: 5px;
+    }
+
+    .dish-ko {
+      font-family: 'Noto Serif KR', 'Malgun Gothic', serif;
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--warm);
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-light);
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Washes -->
+  <div class="wash wash-tr"></div>
+  <div class="wash wash-bl"></div>
+  <div class="wash wash-mid-l"></div>
+  <div class="wash wash-mid-r"></div>
+
+  <!-- 창살 corners -->
+  <svg class="corner" style="top:8px;left:8px" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="top:8px;right:8px;transform:scaleX(-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="bottom:8px;left:8px;transform:scaleY(-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="bottom:8px;right:8px;transform:scale(-1,-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+
+  <!-- Header -->
+  <div class="header">
+    <!-- Single larger carnation pair -->
+    <div class="carnation-single">
+      <svg width="100" height="74" viewBox="0 0 100 74" fill="none">
+        <!-- Left carnation -->
+        <path d="M28,72 C27,62 28,52 27,42" stroke="#6E8A5C" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        <path d="M27,57 C20,50 12,52 18,58" fill="#7FA06A" opacity="0.50"/>
+        <ellipse cx="28" cy="31" rx="15" ry="9.5" fill="#CB9190" opacity="0.38" transform="rotate(-36 28 31)"/>
+        <ellipse cx="28" cy="31" rx="15" ry="9.5" fill="#BD7268" opacity="0.38" transform="rotate(10 28 31)"/>
+        <ellipse cx="28" cy="31" rx="15" ry="9.5" fill="#CC8E88" opacity="0.38" transform="rotate(56 28 31)"/>
+        <ellipse cx="28" cy="31" rx="15" ry="9.5" fill="#BD7268" opacity="0.38" transform="rotate(-82 28 31)"/>
+        <ellipse cx="28" cy="28" rx="11.5" ry="8" fill="#E4ACA4" opacity="0.54" transform="rotate(0 28 28)"/>
+        <ellipse cx="28" cy="28" rx="11.5" ry="8" fill="#D8A098" opacity="0.54" transform="rotate(46 28 28)"/>
+        <ellipse cx="28" cy="28" rx="11.5" ry="8" fill="#E4ACA4" opacity="0.54" transform="rotate(-46 28 28)"/>
+        <ellipse cx="28" cy="26" rx="8" ry="6" fill="#EEC8C0" opacity="0.68" transform="rotate(18 28 26)"/>
+        <ellipse cx="28" cy="26" rx="8" ry="6" fill="#E8C0B6" opacity="0.68" transform="rotate(-22 28 26)"/>
+        <ellipse cx="28" cy="26" rx="8" ry="6" fill="#EBC4BC" opacity="0.68" transform="rotate(68 28 26)"/>
+        <circle cx="28" cy="26" r="4.5" fill="#F8DCD0" opacity="0.90"/>
+        <path d="M23,39 C21,34 22,32 28,32 C34,32 35,34 33,39 Z" fill="#7FA06A" opacity="0.38"/>
+
+        <!-- Right carnation (mirrored) -->
+        <path d="M72,72 C71,62 72,52 71,42" stroke="#6E8A5C" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+        <path d="M72,57 C79,50 87,52 81,58" fill="#7FA06A" opacity="0.50"/>
+        <ellipse cx="72" cy="31" rx="15" ry="9.5" fill="#CB9190" opacity="0.38" transform="rotate(36 72 31)"/>
+        <ellipse cx="72" cy="31" rx="15" ry="9.5" fill="#BD7268" opacity="0.38" transform="rotate(-10 72 31)"/>
+        <ellipse cx="72" cy="31" rx="15" ry="9.5" fill="#CC8E88" opacity="0.38" transform="rotate(-56 72 31)"/>
+        <ellipse cx="72" cy="31" rx="15" ry="9.5" fill="#BD7268" opacity="0.38" transform="rotate(82 72 31)"/>
+        <ellipse cx="72" cy="28" rx="11.5" ry="8" fill="#E4ACA4" opacity="0.54" transform="rotate(0 72 28)"/>
+        <ellipse cx="72" cy="28" rx="11.5" ry="8" fill="#D8A098" opacity="0.54" transform="rotate(-46 72 28)"/>
+        <ellipse cx="72" cy="28" rx="11.5" ry="8" fill="#E4ACA4" opacity="0.54" transform="rotate(46 72 28)"/>
+        <ellipse cx="72" cy="26" rx="8" ry="6" fill="#EEC8C0" opacity="0.68" transform="rotate(-18 72 26)"/>
+        <ellipse cx="72" cy="26" rx="8" ry="6" fill="#E8C0B6" opacity="0.68" transform="rotate(22 72 26)"/>
+        <ellipse cx="72" cy="26" rx="8" ry="6" fill="#EBC4BC" opacity="0.68" transform="rotate(-68 72 26)"/>
+        <circle cx="72" cy="26" r="4.5" fill="#F8DCD0" opacity="0.90"/>
+        <path d="M67,39 C65,34 66,32 72,32 C78,32 79,34 77,39 Z" fill="#7FA06A" opacity="0.38"/>
+
+        <!-- Small center carnation buds (decorative) -->
+        <path d="M50,68 C49,58 50,50 49,42" stroke="#6E8A5C" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="50" cy="35" rx="10" ry="6.5" fill="#D4968E" opacity="0.36" transform="rotate(-30 50 35)"/>
+        <ellipse cx="50" cy="35" rx="10" ry="6.5" fill="#C87870" opacity="0.36" transform="rotate(14 50 35)"/>
+        <ellipse cx="50" cy="35" rx="10" ry="6.5" fill="#D4968E" opacity="0.36" transform="rotate(58 50 35)"/>
+        <ellipse cx="50" cy="33" rx="7.5" ry="5.5" fill="#E8B0A8" opacity="0.52" transform="rotate(0 50 33)"/>
+        <ellipse cx="50" cy="33" rx="7.5" ry="5.5" fill="#E0A89E" opacity="0.52" transform="rotate(50 50 33)"/>
+        <ellipse cx="50" cy="33" rx="7.5" ry="5.5" fill="#E8B0A8" opacity="0.52" transform="rotate(-50 50 33)"/>
+        <ellipse cx="50" cy="31" rx="5.5" ry="4.5" fill="#F0C8C0" opacity="0.66"/>
+        <circle cx="50" cy="31" r="3" fill="#F8DCD4" opacity="0.88"/>
+        <path d="M46,40 C44,36 45,34 50,34 C55,34 56,36 54,40 Z" fill="#7FA06A" opacity="0.35"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Belated 어버이날</div>
+    <div class="main-title">Weekend Menu</div>
+    <div class="date-line">May 23 – 24, 2026</div>
+  </div>
+
+  <!-- ═══════════ SATURDAY DINNER ═══════════ -->
+  <div class="div-main"><span>✦</span></div>
+
+  <div class="section-head">
+    <span class="section-label">Saturday Dinner · 토요일 저녁</span>
+    <span class="section-date">May 23</span>
+  </div>
+
+  <!-- 성락Mac -->
+  <div class="dish">
+    <div class="dish-name">성락Mac</div>
+    <div class="dish-en">smashburger · gochujang caramelized onion<br>pickles · lettuce · tomato · 성락 sauce</div>
+    <div class="dish-ko">고추장으로 달콤하게 캐러멜라이즈한 양파와 아삭한 피클,<br>신선한 채소를 곁들인 스매쉬버거.<br>오직 아버지를 위해 만든 특별 소스로 마무리합니다.</div>
+  </div>
+
+  <div class="div-dish"></div>
+
+  <!-- Family Fries -->
+  <div class="dish">
+    <div class="dish-name">Family Fries</div>
+    <div class="dish-en">sweet potato · duck fat</div>
+    <div class="dish-ko">오리기름에 천천히 구워낸 고구마 웨지.<br>황금빛 바삭함 속에 달콤하고 부드러운 속살이 담겨 있습니다.</div>
+  </div>
+
+  <div class="div-dish"></div>
+
+  <!-- 와~termelon -->
+  <div class="dish">
+    <div class="dish-name">와~termelon</div>
+    <div class="dish-en">watermelon · feta</div>
+    <div class="dish-ko">싱그러운 수박과 짭조름한 페타 치즈의 달콤한 만남.<br>여름의 청량함을 한 접시에 담았습니다.</div>
+  </div>
+
+  <!-- ═══════════ SUNDAY DINNER ═══════════ -->
+  <div class="div-main"><span>✦</span></div>
+
+  <div class="section-head">
+    <span class="section-label">Sunday Dinner · 일요일 저녁</span>
+    <span class="section-date">May 24</span>
+  </div>
+
+  <!-- 혜영Salmon -->
+  <div class="dish">
+    <div class="dish-name">혜영Salmon</div>
+    <div class="dish-en">poached salmon · miso beurre blanc</div>
+    <div class="dish-ko">섬세하게 포칭한 연어 위에 미소 뵈르 블랑을 곁들였습니다.<br>어머니의 이름을 담아, 정성으로 차린 한 접시입니다.</div>
+  </div>
+
+  <div class="div-dish"></div>
+
+  <!-- Burrata Salad -->
+  <div class="dish">
+    <div class="dish-name">Burrata Salad</div>
+    <div class="dish-en">heirloom tomato · burrata<br>olive oil · balsamic · basil</div>
+    <div class="dish-ko">제철 에어룸 토마토와 크리미한 부라타 치즈 위에<br>발사믹과 신선한 바질 향의 올리브 오일 드레싱을 가볍게 뿌렸습니다.</div>
+  </div>
+
+  <div class="div-dish"></div>
+
+  <!-- Garlic Bread -->
+  <div class="dish">
+    <div class="dish-name">Garlic Bread</div>
+    <div class="dish-en">french baguette · korean garlic · herbs</div>
+    <div class="dish-ko">국산 마늘과 허브 버터를 듬뿍 바른 바삭한 프랑스 바게트.<br>소박하지만, 이 집 식탁의 숨은 명물입니다.</div>
+  </div>
+
+  <div class="div-main"><span>✦</span></div>
+
+  <div class="footer">with love ♡</div>
+
+</div>
+</body>
+</html>

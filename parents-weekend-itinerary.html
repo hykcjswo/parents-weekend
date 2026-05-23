@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=390, initial-scale=1">
+  <title>Parents Weekend · Itinerary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory:      #F4EFE4;
+      --rose:       #AD6358;
+      --rose-mid:   #CA9288;
+      --rose-light: #E8CEC9;
+      --sage:       #6E8A5C;
+      --sage-mid:   #95A882;
+      --sage-pale:  #C4D4B0;
+      --charcoal:   #2A1E14;
+      --warm:       #8A7A6A;
+      --warm-light: #BCA898;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 390px;
+      background: var(--ivory);
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--charcoal);
+    }
+
+    /* ── Card ─────────────────────────── */
+    .card {
+      width: 390px;
+      position: relative;
+      padding: 54px 42px 46px;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    /* Watercolor atmospheric washes */
+    .wash {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .wash-tr {
+      top: -70px; right: -60px;
+      width: 260px; height: 260px;
+      background: radial-gradient(ellipse, rgba(173,99,88,0.09) 0%, rgba(202,146,136,0.05) 45%, transparent 72%);
+    }
+    .wash-bl {
+      bottom: -50px; left: -50px;
+      width: 240px; height: 240px;
+      background: radial-gradient(ellipse, rgba(110,138,92,0.09) 0%, rgba(149,168,130,0.05) 45%, transparent 72%);
+    }
+    .wash-mid {
+      top: 48%; left: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(ellipse, rgba(200,155,148,0.04) 0%, transparent 70%);
+    }
+    .wash-mid-r {
+      top: 32%; right: -30px;
+      width: 160px; height: 160px;
+      background: radial-gradient(ellipse, rgba(149,168,130,0.04) 0%, transparent 70%);
+    }
+
+    /* ── 창살 Corner decorations ────── */
+    .corner { position: absolute; }
+
+    /* ── Header ───────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .carnation-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.30em;
+      color: var(--rose);
+      margin-bottom: 5px;
+    }
+
+    .main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.01em;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+
+    .date-line {
+      font-family: 'Cormorant SC', serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--warm);
+    }
+
+    /* ── Divider ──────────────────────── */
+    .div-orn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .div-orn::before,
+    .div-orn::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: linear-gradient(90deg, transparent, var(--rose-mid) 50%, transparent);
+    }
+    .div-orn span {
+      color: var(--rose-mid);
+      font-size: 9px;
+      line-height: 1;
+    }
+
+    /* ── Day sections ─────────────────── */
+    .day { margin-bottom: 20px; }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+
+    .day-tag {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.20em;
+      color: var(--rose);
+      flex-shrink: 0;
+    }
+
+    .day-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--charcoal);
+      flex-shrink: 0;
+    }
+
+    .day-rule {
+      flex: 1;
+      height: 0.5px;
+      background: linear-gradient(90deg, var(--rose-light), transparent);
+      margin-left: 2px;
+    }
+
+    .acts { list-style: none; padding-left: 0; }
+
+    .acts li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 3px 0;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.45;
+    }
+
+    .acts li::before {
+      content: '◦';
+      color: var(--rose-mid);
+      font-size: 11px;
+      flex-shrink: 0;
+      position: relative;
+      top: -1px;
+    }
+
+    .vn {
+      font-style: italic;
+      color: var(--sage);
+      font-size: 13px;
+    }
+
+    /* ── Rules box ────────────────────── */
+    .rules {
+      margin-top: 4px;
+      padding: 14px 18px 16px;
+      background: linear-gradient(135deg,
+        rgba(173,99,88,0.05) 0%,
+        rgba(110,138,92,0.05) 100%);
+      border: 0.5px solid rgba(173,99,88,0.18);
+    }
+
+    .rules-head {
+      font-family: 'Cormorant SC', serif;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 11px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 14px;
+    }
+
+    .rule {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      font-size: 12px;
+      font-weight: 300;
+      line-height: 1.45;
+      color: var(--charcoal);
+    }
+
+    .rule-dot {
+      color: var(--rose-mid);
+      flex-shrink: 0;
+      font-size: 9px;
+      margin-top: 3px;
+    }
+
+    .rule-note {
+      display: block;
+      font-size: 10px;
+      font-style: italic;
+      color: var(--warm);
+      line-height: 1.3;
+    }
+
+    /* ── Footer ───────────────────────── */
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--warm-light);
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Atmospheric washes -->
+  <div class="wash wash-tr"></div>
+  <div class="wash wash-bl"></div>
+  <div class="wash wash-mid"></div>
+  <div class="wash wash-mid-r"></div>
+
+  <!-- 창살 corners -->
+  <svg class="corner" style="top:8px;left:8px" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="top:8px;right:8px;transform:scaleX(-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="bottom:8px;left:8px;transform:scaleY(-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+  <svg class="corner" style="bottom:8px;right:8px;transform:scale(-1,-1)" width="58" height="58" viewBox="0 0 60 60" fill="none" opacity="0.18">
+    <path d="M3,3 L57,3 L57,57 L3,57 L3,12 L48,12 L48,48 L12,48 L12,21 L39,21 L39,39 L21,39 L21,30 L30,30" stroke="#AD6358" stroke-width="1.4" stroke-linecap="square" fill="none"/>
+  </svg>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="carnation-row">
+      <!-- Left carnation (small) -->
+      <svg width="38" height="58" viewBox="0 0 38 58" fill="none">
+        <path d="M19,56 C18,46 19,37 18,29" stroke="#6E8A5C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M18,43 C11,36 4,38 10,44" fill="#7FA06A" opacity="0.52"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#CB918A" opacity="0.40" transform="rotate(-38 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#BD7268" opacity="0.40" transform="rotate(8 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#CC8E88" opacity="0.40" transform="rotate(54 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#BD7268" opacity="0.40" transform="rotate(-82 19 21)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#E0AAAA" opacity="0.56" transform="rotate(0 19 19)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#D4998E" opacity="0.56" transform="rotate(50 19 19)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#D89E98" opacity="0.56" transform="rotate(-50 19 19)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#EEC0BA" opacity="0.70" transform="rotate(22 19 17)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#E8BCB2" opacity="0.70" transform="rotate(-22 19 17)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#EBC0BA" opacity="0.70" transform="rotate(72 19 17)"/>
+        <circle cx="19" cy="17" r="3.5" fill="#F8D4CC" opacity="0.88"/>
+        <path d="M15,26 C13,22 14,20 19,20 C24,20 25,22 23,26 Z" fill="#7FA06A" opacity="0.38"/>
+      </svg>
+
+      <!-- Center carnation (large) -->
+      <svg width="54" height="70" viewBox="0 0 54 70" fill="none">
+        <path d="M27,68 C26,56 27,46 26,36" stroke="#6E8A5C" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M26,52 C17,43 8,45 16,53" fill="#7FA06A" opacity="0.52"/>
+        <path d="M27,47 C35,39 44,41 37,48" fill="#7FA06A" opacity="0.38"/>
+        <ellipse cx="27" cy="25" rx="18" ry="11" fill="#CB9090" opacity="0.38" transform="rotate(-36 27 25)"/>
+        <ellipse cx="27" cy="25" rx="18" ry="11" fill="#BD7268" opacity="0.38" transform="rotate(10 27 25)"/>
+        <ellipse cx="27" cy="25" rx="18" ry="11" fill="#CC8E88" opacity="0.38" transform="rotate(56 27 25)"/>
+        <ellipse cx="27" cy="25" rx="18" ry="11" fill="#BD7268" opacity="0.38" transform="rotate(-80 27 25)"/>
+        <ellipse cx="27" cy="25" rx="18" ry="11" fill="#C47C7C" opacity="0.38" transform="rotate(102 27 25)"/>
+        <ellipse cx="27" cy="22" rx="13.5" ry="9" fill="#E4ACA4" opacity="0.55" transform="rotate(0 27 22)"/>
+        <ellipse cx="27" cy="22" rx="13.5" ry="9" fill="#D8A098" opacity="0.55" transform="rotate(44 27 22)"/>
+        <ellipse cx="27" cy="22" rx="13.5" ry="9" fill="#E4ACA4" opacity="0.55" transform="rotate(88 27 22)"/>
+        <ellipse cx="27" cy="22" rx="13.5" ry="9" fill="#D8A098" opacity="0.55" transform="rotate(-44 27 22)"/>
+        <ellipse cx="27" cy="22" rx="13.5" ry="9" fill="#DCA8A4" opacity="0.55" transform="rotate(-88 27 22)"/>
+        <ellipse cx="27" cy="20" rx="9.5" ry="7" fill="#EFC8C0" opacity="0.70" transform="rotate(16 27 20)"/>
+        <ellipse cx="27" cy="20" rx="9.5" ry="7" fill="#E8C0B6" opacity="0.70" transform="rotate(-26 27 20)"/>
+        <ellipse cx="27" cy="20" rx="9.5" ry="7" fill="#ECC4BC" opacity="0.70" transform="rotate(66 27 20)"/>
+        <ellipse cx="27" cy="20" rx="9.5" ry="7" fill="#E8C0B6" opacity="0.70" transform="rotate(-66 27 20)"/>
+        <circle cx="27" cy="20" r="5" fill="#F8DCCF" opacity="0.92"/>
+        <path d="M21,33 C19,27 20,25 27,25 C34,25 35,27 33,33 Z" fill="#7FA06A" opacity="0.40"/>
+      </svg>
+
+      <!-- Right carnation (small, mirrored) -->
+      <svg width="38" height="58" viewBox="0 0 38 58" fill="none" style="transform:scaleX(-1)">
+        <path d="M19,56 C18,46 19,37 18,29" stroke="#6E8A5C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M18,43 C11,36 4,38 10,44" fill="#7FA06A" opacity="0.52"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#CB918A" opacity="0.40" transform="rotate(-38 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#BD7268" opacity="0.40" transform="rotate(8 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#CC8E88" opacity="0.40" transform="rotate(54 19 21)"/>
+        <ellipse cx="19" cy="21" rx="13" ry="8.5" fill="#BD7268" opacity="0.40" transform="rotate(-82 19 21)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#E0AAAA" opacity="0.56" transform="rotate(0 19 19)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#D4998E" opacity="0.56" transform="rotate(50 19 19)"/>
+        <ellipse cx="19" cy="19" rx="10" ry="7" fill="#D89E98" opacity="0.56" transform="rotate(-50 19 19)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#EEC0BA" opacity="0.70" transform="rotate(22 19 17)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#E8BCB2" opacity="0.70" transform="rotate(-22 19 17)"/>
+        <ellipse cx="19" cy="17" rx="7" ry="5.5" fill="#EBC0BA" opacity="0.70" transform="rotate(72 19 17)"/>
+        <circle cx="19" cy="17" r="3.5" fill="#F8D4CC" opacity="0.88"/>
+        <path d="M15,26 C13,22 14,20 19,20 C24,20 25,22 23,26 Z" fill="#7FA06A" opacity="0.38"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Belated 어버이날</div>
+    <div class="main-title">Parents Weekend</div>
+    <div class="date-line">May 23 – 24, 2026</div>
+  </div>
+
+  <div class="div-orn"><span>✦</span></div>
+
+  <!-- Saturday -->
+  <div class="day">
+    <div class="day-head">
+      <span class="day-tag">Sat · 23</span>
+      <span class="day-name">Saturday</span>
+      <div class="day-rule"></div>
+    </div>
+    <ul class="acts">
+      <li>Dinner&nbsp;<span class="vn">@ 우리집</span></li>
+      <li>Costco Competition</li>
+      <li>Movie Night&nbsp;<span class="vn">@ Home Theater</span></li>
+    </ul>
+  </div>
+
+  <!-- Sunday -->
+  <div class="day">
+    <div class="day-head">
+      <span class="day-tag">Sun · 24</span>
+      <span class="day-name">Sunday</span>
+      <div class="day-rule"></div>
+    </div>
+    <ul class="acts">
+      <li>Church</li>
+      <li>Lunch&nbsp;<span class="vn">@ 등촌칼국수</span></li>
+      <li>Flowers&nbsp;<span class="vn">@ 호수공원</span></li>
+      <li>Dinner&nbsp;<span class="vn">@ 우리집</span></li>
+      <li>Evening Walk&nbsp;<span class="vn">@ 정발산</span></li>
+    </ul>
+  </div>
+
+  <div class="div-orn"><span>✦</span></div>
+
+  <!-- Rules -->
+  <div class="rules">
+    <div class="rules-head">House Rules</div>
+    <div class="rules-grid">
+      <div class="rule">
+        <span class="rule-dot">◦</span>
+        <span>No dishes for Dad</span>
+      </div>
+      <div class="rule">
+        <span class="rule-dot">◦</span>
+        <span>A walk every day</span>
+      </div>
+      <div class="rule">
+        <span class="rule-dot">◦</span>
+        <span>No cooking for Mom<span class="rule-note">(except breakfast)</span></span>
+      </div>
+      <div class="rule">
+        <span class="rule-dot">◦</span>
+        <span>One joke per day<span class="rule-note">(or at least a laugh)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">with love ♡</div>
+
+</div>
+</body>
+</html>
